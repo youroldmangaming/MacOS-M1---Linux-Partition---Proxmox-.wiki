@@ -26,7 +26,33 @@ Create yourself an unprivileged user
 useradd -m -c 'Firstname Lastname' -s /bin/bash <username>
 passwd <username>
 
+**Wifi**
+
+Edited /etc/network/interfaces and commented out the wifi references:
+#allow-hotplug wlp1s0f0
+#iface wlp1s0f0 inet dhcp
+Edited /etc/NetworkManager/NetworkManager.conf to set managed=true
+[ifupdown]
+managed=true
+
+
 ---------ProxMox-------------
 
+Please make sure that your machine's hostname is resolvable via /etc/hosts, i.e. you need an entry in /etc/hosts which assigns an address to its hostname.
 
+debian 192.168.178.55
 
+You can test if your setup is ok using the hostname command:
+
+hostname --ip-address
+192.168.178.55 # should return your IP address here
+
+echo 'deb [arch=arm64] https://mirrors.apqa.cn/proxmox/debian/pve bookworm port'>/etc/apt/sources.list.d/pveport.list
+
+curl -L https://mirrors.apqa.cn/proxmox/debian/pveport.gpg -o /etc/apt/trusted.gpg.d/pveport.gpg 
+
+apt update && apt full-upgrade
+
+apt install ifupdown2
+
+apt install proxmox-ve postfix open-iscsi
